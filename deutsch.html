@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Deutsch — учи немецкий</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ──────────────────────────────────────────────── */
+:root {
+  --bg:        #F7F6F3;
+  --surface:   #FFFFFF;
+  --surface2:  #F0EDE8;
+  --border:    rgba(0,0,0,.07);
+  --text:      #1A1915;
+  --text2:     #7A7870;
+  --text3:     #B5B2AB;
+  --accent:    #2D5BE3;
+  --accent-h:  #1E46C4;
+  --green:     #22C55E;
+  --red:       #EF4444;
+  --card-bg:   #FFFFFF;
+  --card-sh:   0 2px 8px rgba(0,0,0,.06), 0 12px 40px rgba(0,0,0,.08);
+  --card-sh-h: 0 4px 16px rgba(0,0,0,.09), 0 20px 60px rgba(0,0,0,.12);
+  --radius:    20px;
+  --nav-h:     64px;
+  --ease:      cubic-bezier(.4,0,.2,1);
+  --spring:    cubic-bezier(.34,1.56,.64,1);
+}
+[data-theme="dark"] {
+  --bg:        #111110;
+  --surface:   #1C1C1A;
+  --surface2:  #252523;
+  --border:    rgba(255,255,255,.07);
+  --text:      #F0EDE8;
+  --text2:     #8A8780;
+  --text3:     #4A4845;
+  --accent:    #4F7FFF;
+  --accent-h:  #6B93FF;
+  --card-bg:   #1C1C1A;
+  --card-sh:   0 2px 8px rgba(0,0,0,.3), 0 12px 40px rgba(0,0,0,.4);
+  --card-sh-h: 0 4px 16px rgba(0,0,0,.4), 0 20px 60px rgba(0,0,0,.5);
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background .3s var(--ease), color .3s var(--ease);
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, textarea { font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ─── SCROLLBAR ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text3); border-radius: 2px; }
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+#app { display: flex; flex-direction: column; min-height: 100dvh; }
+
+/* ─── NAV ────────────────────────────────────────────────── */
+nav {
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid var(--border);
+  transition: background .3s var(--ease);
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  letter-spacing: -.3px;
+  color: var(--text);
+}
+.nav-logo span { color: var(--accent); }
+.nav-tabs {
+  display: flex; gap: 4px;
+  background: var(--surface2);
+  border-radius: 12px;
+  padding: 4px;
+}
+.nav-tab {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  font-size: 13px; font-weight: 500;
+  color: var(--text2);
+  transition: all .2s var(--ease);
+  white-space: nowrap;
+}
+.nav-tab svg { width: 16px; height: 16px; flex-shrink: 0; }
+.nav-tab.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+.nav-tab:hover:not(.active) { color: var(--text); background: var(--border); }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.nav-btn {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px;
+  color: var(--text2);
+  transition: all .2s var(--ease);
+}
+.nav-btn:hover { background: var(--surface2); color: var(--text); }
+.streak-badge {
+  display: flex; align-items: center; gap: 5px;
+  padding: 6px 10px;
+  background: var(--surface2);
+  border-radius: 10px;
+  font-size: 13px; font-weight: 500;
+  color: var(--text2);
+}
+.streak-badge .fire { font-size: 15px; }
+.streak-badge .streak-num { color: var(--text); font-weight: 600; }
+
+/* ─── PAGES ──────────────────────────────────────────────── */
+.page {
+  flex: 1;
+  padding-top: var(--nav-h);
+  display: none;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.page.active { display: flex; }
+
+/* ─── STUDY PAGE ─────────────────────────────────────────── */
+#page-study {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 0;
+  position: relative;
+}
+.study-header {
+  position: absolute;
+  top: calc(var(--nav-h) + 16px);
+  left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+}
+.folder-badge {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface2);
+  border-radius: 10px;
+  font-size: 12px; font-weight: 500;
+  color: var(--text2);
+}
+.folder-badge svg { width: 14px; height: 14px; }
+.progress-wrap { display: flex; align-items: center; gap: 10px; }
+.progress-bar {
+  width: 120px; height: 4px;
+  background: var(--surface2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 2px;
+  background: var(--accent);
+  transition: width .4s var(--ease);
+}
+.progress-text { font-size: 12px; color: var(--text2); font-weight: 500; }
+
+/* ─── CARD ARENA ─────────────────────────────────────────── */
+.card-arena {
+  width: 100%; max-width: 480px;
+  aspect-ratio: 3/2;
+  perspective: 1200px;
+  cursor: pointer;
+  position: relative;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  .card-arena { aspect-ratio: unset; height: min(56vw, 280px); }
+}
+
+.card-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.4,.2,.2,1);
+  will-change: transform;
+  border-radius: var(--radius);
+}
+.card-inner.flipped { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--card-sh);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 40px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: box-shadow .3s var(--ease);
+}
+.card-face::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.06) 0%, transparent 60%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+.card-arena:hover .card-face { box-shadow: var(--card-sh-h); }
+.card-back { transform: rotateY(180deg); }
+
+.card-label {
+  font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--text3); font-weight: 500; margin-bottom: 20px;
+}
+.card-word {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(32px, 7vw, 52px);
+  text-align: center; line-height: 1.1;
+  color: var(--text);
+  letter-spacing: -.5px;
+}
+.card-article {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(14px, 3vw, 18px);
+  color: var(--text3); margin-bottom: 8px;
+  font-style: italic;
+}
+.card-translation {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(26px, 6vw, 42px);
+  text-align: center; line-height: 1.15;
+  color: var(--text);
+  letter-spacing: -.3px;
+}
+.card-example {
+  margin-top: 14px;
+  font-size: 13px; color: var(--text2); text-align: center;
+  font-style: italic; line-height: 1.5;
+  max-width: 280px;
+}
+.card-tap-hint {
+  position: absolute; bottom: 18px;
+  font-size: 11px; color: var(--text3); letter-spacing: .5px;
+}
+
+/* swipe ghost colours */
+.card-inner.going-right .card-face.card-front::after { opacity: .9; }
+.card-inner.going-left  .card-face.card-front::after { opacity: .9; }
+.card-face.card-front::after {
+  content: attr(data-label);
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px; letter-spacing: -.5px;
+  opacity: 0;
+  transition: opacity .15s;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.card-inner.going-right .card-face.card-front::after {
+  background: rgba(34,197,94,.12);
+  color: #15803D;
+  content: 'Знаю ✓';
+}
+.card-inner.going-left .card-face.card-front::after {
+  background: rgba(239,68,68,.1);
+  color: #B91C1C;
+  content: 'Ещё раз';
+}
+
+/* ─── ACTION BUTTONS ─────────────────────────────────────── */
+.action-row {
+  display: flex; align-items: center; gap: 20px;
+  margin-top: 36px;
+}
+.action-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  flex: 1; max-width: 120px;
+}
+.action-btn button {
+  width: 60px; height: 60px;
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  transition: all .2s var(--spring);
+}
+.action-btn button:hover { transform: scale(1.08); }
+.action-btn button:active { transform: scale(.94); }
+.btn-skip {
+  background: var(--surface2);
+  color: var(--red);
+  border: 1.5px solid rgba(239,68,68,.18);
+}
+.btn-skip:hover { background: rgba(239,68,68,.08) !important; }
+.btn-flip {
+  background: var(--accent);
+  color: #fff;
+  width: 72px !important; height: 72px !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 20px rgba(45,91,227,.35);
+}
+.btn-flip:hover { background: var(--accent-h) !important; box-shadow: 0 6px 28px rgba(45,91,227,.45); }
+.btn-know {
+  background: var(--surface2);
+  color: var(--green);
+  border: 1.5px solid rgba(34,197,94,.18);
+}
+.btn-know:hover { background: rgba(34,197,94,.08) !important; }
+.action-label { font-size: 11px; color: var(--text3); letter-spacing: .5px; font-weight: 500; }
+
+.shortcut-hint {
+  margin-top: 20px;
+  font-size: 11px; color: var(--text3); text-align: center;
+}
+.shortcut-hint kbd {
+  background: var(--surface2);
+  border-radius: 5px; padding: 2px 6px;
+  font-family: inherit; font-size: 10px;
+  border: 1px solid var(--border);
+}
+
+/* ─── EMPTY STATE ────────────────────────────────────────── */
+.empty-state {
+  text-align: center; max-width: 320px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.empty-icon {
+  width: 72px; height: 72px;
+  background: var(--surface2);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.empty-state h3 { font-size: 20px; font-weight: 500; }
+.empty-state p { font-size: 14px; color: var(--text2); line-height: 1.6; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px;
+  background: var(--accent); color: #fff;
+  border-radius: 12px; font-size: 14px; font-weight: 500;
+  transition: all .2s var(--ease);
+  box-shadow: 0 2px 12px rgba(45,91,227,.3);
+}
+.btn-primary:hover { background: var(--accent-h); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(45,91,227,.4); }
+.btn-primary:active { transform: translateY(0); }
+
+/* done screen */
+.done-screen {
+  text-align: center; max-width: 340px;
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.done-emoji { font-size: 56px; }
+.done-screen h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px; font-weight: 400;
+}
+.done-screen p { font-size: 15px; color: var(--text2); line-height: 1.6; }
+.done-stats {
+  display: flex; gap: 24px;
+}
+.done-stat {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.done-stat-num { font-size: 28px; font-weight: 600; }
+.done-stat-lbl { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: .8px; }
+.done-stat-num.green { color: var(--green); }
+.done-stat-num.red   { color: var(--red); }
+
+/* ─── FOLDERS PAGE ───────────────────────────────────────── */
+#page-folders {
+  padding: 24px;
+  gap: 0;
+}
+.page-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: calc(var(--nav-h) + 24px) 0 24px;
+}
+.page-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px; font-weight: 400; letter-spacing: -.3px;
+}
+.btn-icon-sm {
+  width: 36px; height: 36px;
+  background: var(--surface2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2);
+  transition: all .2s var(--ease);
+}
+.btn-icon-sm:hover { background: var(--accent); color: #fff; }
+.folders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.folder-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  transition: all .2s var(--ease);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.folder-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.folder-card.active-folder { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(45,91,227,.15); }
+.folder-card:hover { transform: translateY(-2px); box-shadow: var(--card-sh); }
+.folder-card:active { transform: translateY(0); }
+.folder-icon { font-size: 24px; margin-bottom: 10px; }
+.folder-name { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.folder-count { font-size: 12px; color: var(--text2); }
+.folder-level { position: absolute; top: 14px; right: 14px; font-size: 10px; font-weight: 600; letter-spacing: .5px; padding: 3px 7px; border-radius: 6px; }
+
+/* level colours */
+.lv-A00::before { background: #94A3B8; }
+.lv-A0 ::before { background: #6EE7B7; }
+.lv-A1 ::before { background: #34D399; }
+.lv-A2 ::before { background: #FBBF24; }
+.lv-B1 ::before { background: #F97316; }
+.lv-B2 ::before { background: #EF4444; }
+.lv-custom::before { background: var(--accent); }
+
+/* ─── ADD PAGE ───────────────────────────────────────────── */
+#page-add {
+  padding: 24px;
+}
+#page-add .page-inner {
+  padding-top: calc(var(--nav-h) + 24px);
+  max-width: 560px; margin: 0 auto; width: 100%;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.add-mode-tabs {
+  display: flex; gap: 4px;
+  background: var(--surface2); border-radius: 12px; padding: 4px;
+  align-self: flex-start;
+}
+.mode-tab {
+  padding: 7px 16px;
+  border-radius: 9px; font-size: 13px; font-weight: 500;
+  color: var(--text2);
+  transition: all .2s var(--ease);
+}
+.mode-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 12px; font-weight: 500; color: var(--text2); letter-spacing: .3px; }
+.form-input {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 15px; color: var(--text);
+  transition: all .2s var(--ease);
+  outline: none;
+  width: 100%;
+}
+.form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45,91,227,.1); }
+.form-input::placeholder { color: var(--text3); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-select {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 15px; color: var(--text);
+  cursor: pointer; outline: none;
+  transition: border-color .2s;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%238A8780' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+.form-select:focus { border-color: var(--accent); }
+.btn-add-word {
+  align-self: flex-start;
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 24px;
+  background: var(--accent); color: #fff;
+  border-radius: 12px; font-size: 14px; font-weight: 500;
+  transition: all .2s var(--ease);
+  box-shadow: 0 2px 12px rgba(45,91,227,.3);
+}
+.btn-add-word:hover { background: var(--accent-h); }
+.btn-add-word:active { transform: scale(.97); }
+
+.bulk-textarea {
+  resize: vertical; min-height: 160px;
+  line-height: 1.7;
+}
+.bulk-hint {
+  font-size: 12px; color: var(--text3); line-height: 1.6;
+}
+.bulk-hint code {
+  background: var(--surface2);
+  padding: 1px 5px; border-radius: 4px;
+  font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11px;
+}
+
+.recent-words {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.recent-word {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 16px;
+  animation: slideIn .25s var(--ease);
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rw-german { font-size: 15px; font-weight: 500; }
+.rw-russian { font-size: 13px; color: var(--text2); margin-top: 2px; }
+.rw-del {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; color: var(--text3);
+  transition: all .15s;
+}
+.rw-del:hover { background: rgba(239,68,68,.1); color: var(--red); }
+
+/* ─── TOAST ──────────────────────────────────────────────── */
+.toast-wrap {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+  z-index: 999; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.toast {
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 13px; font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 4px 24px rgba(0,0,0,.2);
+  animation: toastIn .3s var(--spring);
+  pointer-events: auto;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px) scale(.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast.out { animation: toastOut .25s var(--ease) forwards; }
+@keyframes toastOut {
+  to { opacity: 0; transform: translateY(8px) scale(.96); }
+}
+
+/* ─── MODAL ──────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,.4);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 28px;
+  width: 100%; max-width: 380px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  transform: scale(.94);
+  transition: transform .25s var(--spring);
+  border: 1px solid var(--border);
+}
+.modal-overlay.open .modal { transform: scale(1); }
+.modal-title { font-size: 18px; font-weight: 600; margin-bottom: 18px; }
+.modal-footer { display: flex; gap: 8px; margin-top: 24px; justify-content: flex-end; }
+.btn-ghost {
+  padding: 9px 18px;
+  border-radius: 10px; font-size: 13px; font-weight: 500;
+  color: var(--text2); background: var(--surface2);
+  transition: all .15s;
+}
+.btn-ghost:hover { background: var(--border); color: var(--text); }
+.btn-danger {
+  padding: 9px 18px;
+  border-radius: 10px; font-size: 13px; font-weight: 500;
+  color: #fff; background: var(--red);
+  transition: all .15s;
+}
+
+/* ─── FOCUS MODE ─────────────────────────────────────────── */
+.focus-overlay {
+  position: fixed; inset: 0; z-index: 150;
+  background: var(--bg);
+  display: none;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 36px;
+  padding: 24px;
+}
+.focus-overlay.open { display: flex; }
+.focus-exit {
+  position: absolute; top: 20px; right: 20px;
+  font-size: 12px; color: var(--text3);
+  letter-spacing: .5px; padding: 8px 14px;
+  background: var(--surface2); border-radius: 8px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.focus-exit:hover { color: var(--text); }
+.focus-card-arena {
+  width: min(520px, 90vw);
+  aspect-ratio: 3/2;
+  perspective: 1200px;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .focus-card-arena { aspect-ratio: unset; height: 56vw; }
+}
+
+/* ─── AUTO MODE ──────────────────────────────────────────── */
+.auto-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  transform: translateY(100%);
+  transition: transform .3s var(--ease);
+}
+.auto-bar.show { transform: translateY(0); }
+.auto-label { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 8px; }
+.auto-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+/* ─── MOBILE BOTTOM NAV ──────────────────────────────────── */
+.bottom-nav {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  justify-content: space-around;
+}
+.bn-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  flex: 1; padding: 4px 0;
+  color: var(--text3); font-size: 10px; font-weight: 500;
+  transition: color .2s;
+  cursor: pointer;
+}
+.bn-item svg { width: 22px; height: 22px; }
+.bn-item.active { color: var(--accent); }
+.bn-item:hover { color: var(--text2); }
+
+@media (max-width: 700px) {
+  .nav-tabs { display: none; }
+  .bottom-nav { display: flex; }
+  #page-study { padding-bottom: 100px; }
+  #page-folders { padding-bottom: 100px; }
+  #page-add { padding-bottom: 100px; }
+}
+@media (min-width: 701px) {
+  .bottom-nav { display: none !important; }
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes cardExit {
+  to { opacity: 0; transform: translateX(120px) rotate(8deg); }
+}
+@keyframes cardExitLeft {
+  to { opacity: 0; transform: translateX(-120px) rotate(-8deg); }
+}
+@keyframes cardEnter {
+  from { opacity: 0; transform: scale(.88) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.card-exit-right { animation: cardExit .35s var(--ease) forwards; }
+.card-exit-left  { animation: cardExitLeft .35s var(--ease) forwards; }
+.card-enter      { animation: cardEnter .35s var(--spring); }
+
+/* ─── FOCUS MODE CARD ────────────────────────────────────── */
+.focus-card-inner {
+  width: 100%; height: 100%;
+  position: relative; transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.4,.2,.2,1);
+  border-radius: var(--radius);
+}
+.focus-card-inner.flipped { transform: rotateY(180deg); }
+.focus-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--card-sh-h);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px;
+  border: 1px solid var(--border);
+}
+.focus-face.focus-back { transform: rotateY(180deg); }
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">Deutsch<span>.</span></div>
+
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-page="study" onclick="showPage('study',this)">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="10" rx="2.5"/><path d="M7 17h6M10 13v4"/></svg>
+      Обучение
+    </button>
+    <button class="nav-tab" data-page="folders" onclick="showPage('folders',this)">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h3l2 2h5a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+      Папки
+    </button>
+    <button class="nav-tab" data-page="add" onclick="showPage('add',this)">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6"/></svg>
+      Добавить
+    </button>
+  </div>
+
+  <div class="nav-right">
+    <div class="streak-badge" id="streakBadge">
+      <span class="fire">🔥</span>
+      <span class="streak-num" id="streakNum">0</span>
+    </div>
+    <button class="nav-btn" onclick="toggleTheme()" title="Тема" aria-label="Переключить тему">
+      <svg id="themeIcon" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ STUDY PAGE ═════════════════════════════════════════ -->
+<section class="page active" id="page-study">
+  <div class="study-header">
+    <div class="folder-badge" id="folderBadge">
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h3l2 2h5a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+      <span id="folderName">A1</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <span class="progress-text" id="progressText">0 / 0</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="nav-btn" onclick="toggleFocusMode()" title="Режим фокуса" aria-label="Режим фокуса">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 012-2h3M12 3h3a2 2 0 012 2v3M17 12v3a2 2 0 01-2 2h-3M8 17H5a2 2 0 01-2-2v-3"/></svg>
+      </button>
+      <button class="nav-btn" id="autoBtn" onclick="toggleAuto()" title="Авто-прокрутка" aria-label="Авто-прокрутка">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="5,3 17,10 5,17"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Card -->
+  <div class="card-arena" id="cardArena" onclick="flipCard()">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front" id="cardFront" data-label="Знаю ✓">
+        <div class="card-label" id="frontLabel">НЕМЕЦКИЙ</div>
+        <div class="card-article" id="cardArticle">das</div>
+        <div class="card-word" id="cardWord">Wort</div>
+        <div class="card-tap-hint" id="tapHint">нажмите, чтобы перевернуть</div>
+      </div>
+      <div class="card-face card-back" id="cardBack">
+        <div class="card-label">ПЕРЕВОД</div>
+        <div class="card-translation" id="cardTranslation">слово</div>
+        <div class="card-example" id="cardExample">Das Wort ist interessant.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action row -->
+  <div class="action-row" id="actionRow">
+    <div class="action-btn">
+      <button class="btn-skip" onclick="answer(false)" aria-label="Не знаю">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="action-label">НЕ ЗНАЮ</span>
+    </div>
+    <div class="action-btn">
+      <button class="btn-flip" onclick="flipCard()" aria-label="Перевернуть">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      </button>
+      <span class="action-label">ПОКАЗАТЬ</span>
+    </div>
+    <div class="action-btn">
+      <button class="btn-know" onclick="answer(true)" aria-label="Знаю">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
+      </button>
+      <span class="action-label">ЗНАЮ</span>
+    </div>
+  </div>
+
+  <div class="shortcut-hint" id="shortcutHint">
+    <kbd>←</kbd> не знаю &nbsp;·&nbsp; <kbd>Пробел</kbd> перевернуть &nbsp;·&nbsp; <kbd>→</kbd> знаю
+  </div>
+
+  <!-- Done screen (hidden by default) -->
+  <div class="done-screen" id="doneScreen" style="display:none">
+    <div class="done-emoji">🎉</div>
+    <h2>Сессия завершена!</h2>
+    <p>Отличная работа — так держать.</p>
+    <div class="done-stats">
+      <div class="done-stat">
+        <div class="done-stat-num green" id="doneKnow">0</div>
+        <div class="done-stat-lbl">Знал</div>
+      </div>
+      <div class="done-stat">
+        <div class="done-stat-num red" id="doneUnknown">0</div>
+        <div class="done-stat-lbl">Не знал</div>
+      </div>
+      <div class="done-stat">
+        <div class="done-stat-num" id="doneTotal">0</div>
+        <div class="done-stat-lbl">Всего</div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="restartSession()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M20 20v-5h-5M4 9a8 8 0 0115 3M20 15a8 8 0 01-15-3"/></svg>
+      Повторить снова
+    </button>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="empty-icon">📚</div>
+    <h3>Нет слов для изучения</h3>
+    <p>Добавьте несколько слов или выберите другую папку, чтобы начать.</p>
+    <button class="btn-primary" onclick="showPage('add')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      Добавить слова
+    </button>
+  </div>
+</section>
+
+<!-- ═══ FOLDERS PAGE ═══════════════════════════════════════ -->
+<section class="page" id="page-folders">
+  <div class="page-header">
+    <h1 class="page-title">Папки</h1>
+    <button class="btn-icon-sm" onclick="openNewFolderModal()" aria-label="Создать папку">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12M4 10h12"/></svg>
+    </button>
+  </div>
+  <div class="folders-grid" id="foldersGrid"></div>
+</section>
+
+<!-- ═══ ADD PAGE ═══════════════════════════════════════════ -->
+<section class="page" id="page-add">
+  <div class="page-inner">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:0">
+      <h1 class="page-title" style="padding-top:0">Добавить слово</h1>
+    </div>
+
+    <div class="add-mode-tabs">
+      <button class="mode-tab active" id="tabSingle" onclick="setAddMode('single')">Одно слово</button>
+      <button class="mode-tab" id="tabBulk" onclick="setAddMode('bulk')">Массово</button>
+    </div>
+
+    <!-- Single mode -->
+    <div id="singleMode">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">НЕМЕЦКОЕ СЛОВО *</label>
+            <input class="form-input" id="inputDe" placeholder="z.B. Hund" autofocus>
+          </div>
+          <div class="form-group">
+            <label class="form-label">АРТИКЛЬ</label>
+            <select class="form-select" id="inputArticle">
+              <option value="">—</option>
+              <option value="der">der</option>
+              <option value="die">die</option>
+              <option value="das">das</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ПЕРЕВОД НА РУССКИЙ *</label>
+          <input class="form-input" id="inputRu" placeholder="собака">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ПРИМЕР (НЕОБЯЗАТЕЛЬНО)</label>
+          <input class="form-input" id="inputEx" placeholder="Der Hund ist groß.">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ПАПКА</label>
+          <select class="form-select" id="inputFolder"></select>
+        </div>
+        <button class="btn-add-word" onclick="addSingleWord()">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
+          Добавить
+        </button>
+      </div>
+    </div>
+
+    <!-- Bulk mode -->
+    <div id="bulkMode" style="display:none;flex-direction:column;gap:14px">
+      <div class="form-group">
+        <label class="form-label">СЛОВА (ОДНО В СТРОКЕ)</label>
+        <textarea class="form-input bulk-textarea" id="inputBulk" placeholder="Hund - собака&#10;Katze - кошка&#10;das Haus - дом"></textarea>
+      </div>
+      <p class="bulk-hint">Формат: <code>слово - перевод</code> или <code>артикль слово - перевод</code><br>Каждое слово с новой строки.</p>
+      <div class="form-group">
+        <label class="form-label">ПАПКА</label>
+        <select class="form-select" id="inputFolderBulk"></select>
+      </div>
+      <button class="btn-add-word" onclick="addBulkWords()">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
+        Добавить все
+      </button>
+    </div>
+
+    <div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:10px;font-weight:500">НЕДАВНО ДОБАВЛЕННЫЕ</div>
+      <div class="recent-words" id="recentWords"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOTTOM NAV (mobile) ════════════════════════════════ -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="bn-item active" data-page="study" onclick="showPage('study')">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="10" rx="2.5"/><path d="M7 17h6M10 13v4"/></svg>
+    Обучение
+  </div>
+  <div class="bn-item" data-page="folders" onclick="showPage('folders')">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h3l2 2h5a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+    Папки
+  </div>
+  <div class="bn-item" data-page="add" onclick="showPage('add')">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6"/></svg>
+    Добавить
+  </div>
+</nav>
+
+<!-- ═══ FOCUS OVERLAY ══════════════════════════════════════ -->
+<div class="focus-overlay" id="focusOverlay">
+  <button class="focus-exit" onclick="toggleFocusMode()">ESC / выход</button>
+  <div class="focus-card-arena" id="focusArena" onclick="focusFlip()">
+    <div class="focus-card-inner" id="focusInner">
+      <div class="focus-face focus-front">
+        <div class="card-label" id="focusFrontLabel">НЕМЕЦКИЙ</div>
+        <div class="card-article" id="focusArticle" style="font-size:18px;color:var(--text3)"></div>
+        <div class="card-word" id="focusWord" style="font-size:clamp(40px,8vw,64px)">—</div>
+      </div>
+      <div class="focus-face focus-back">
+        <div class="card-label">ПЕРЕВОД</div>
+        <div class="card-translation" id="focusTranslation" style="font-size:clamp(32px,7vw,54px)">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="action-row">
+    <div class="action-btn">
+      <button class="btn-skip" onclick="focusAnswer(false)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="action-label">НЕ ЗНАЮ</span>
+    </div>
+    <div class="action-btn">
+      <button class="btn-flip" onclick="focusFlip()">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M20 20v-5h-5M4 9a8 8 0 0115 3M20 15a8 8 0 01-15-3"/></svg>
+      </button>
+      <span class="action-label">ПОКАЗАТЬ</span>
+    </div>
+    <div class="action-btn">
+      <button class="btn-know" onclick="focusAnswer(true)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
+      </button>
+      <span class="action-label">ЗНАЮ</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: new folder ══════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-title">Новая папка</div>
+    <div class="form-group">
+      <label class="form-label">НАЗВАНИЕ</label>
+      <input class="form-input" id="newFolderName" placeholder="Мои слова" onkeydown="if(event.key==='Enter')saveNewFolder()">
+    </div>
+    <div class="form-group" style="margin-top:12px">
+      <label class="form-label">УРОВЕНЬ</label>
+      <select class="form-select" id="newFolderLevel">
+        <option value="custom">Своя</option>
+        <option value="A00">A00 — Абсолютный ноль</option>
+        <option value="A0">A0</option>
+        <option value="A1">A1</option>
+        <option value="A2">A2</option>
+        <option value="B1">B1</option>
+        <option value="B2">B2</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal()">Отмена</button>
+      <button class="btn-primary" onclick="saveNewFolder()">Создать</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AUTO BAR ═══════════════════════════════════════════ -->
+<div class="auto-bar" id="autoBar">
+  <div class="auto-label">
+    <div class="auto-dot"></div>
+    Авто-прокрутка
+  </div>
+  <button class="btn-ghost" onclick="toggleAuto()">Стоп</button>
+</div>
+
+<!-- ═══ TOASTS ═════════════════════════════════════════════ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<script>
+/* ─── STATE ──────────────────────────────────────────────── */
+const DEFAULT_FOLDERS = [
+  { id:'a00', name:'A00 — Первые шаги', level:'A00', icon:'🌱' },
+  { id:'a0',  name:'A0 — Основы',        level:'A0',  icon:'📘' },
+  { id:'a1',  name:'A1 — Начальный',     level:'A1',  icon:'✏️'  },
+  { id:'a2',  name:'A2 — Элементарный',  level:'A2',  icon:'📖' },
+  { id:'b1',  name:'B1 — Средний',       level:'B1',  icon:'💡' },
+  { id:'b2',  name:'B2 — Продвинутый',   level:'B2',  icon:'🎓' },
+];
+
+const DEFAULT_WORDS = [
+  {id:'w1', de:'Hallo', ru:'Привет', article:'', example:'Hallo! Wie geht es dir?', folder:'a00', score:0},
+  {id:'w2', de:'Wasser', ru:'Вода', article:'das', example:'Ich trinke Wasser.', folder:'a00', score:0},
+  {id:'w3', de:'Essen', ru:'Еда / есть (кушать)', article:'das', example:'Das Essen ist lecker.', folder:'a00', score:0},
+  {id:'w4', de:'Haus', ru:'Дом', article:'das', example:'Das Haus ist groß.', folder:'a1', score:0},
+  {id:'w5', de:'Hund', ru:'Собака', article:'der', example:'Der Hund bellt.', folder:'a1', score:0},
+  {id:'w6', de:'Katze', ru:'Кошка', article:'die', example:'Die Katze schläft.', folder:'a1', score:0},
+  {id:'w7', de:'Arbeit', ru:'Работа', article:'die', example:'Die Arbeit macht Spaß.', folder:'a2', score:0},
+  {id:'w8', de:'schreiben', ru:'Писать', article:'', example:'Ich schreibe einen Brief.', folder:'a2', score:0},
+  {id:'w9', de:'Freiheit', ru:'Свобода', article:'die', example:'Freiheit ist wichtig.', folder:'b1', score:0},
+  {id:'w10', de:'Verantwortung', ru:'Ответственность', article:'die', example:'', folder:'b2', score:0},
+];
+
+let state = {
+  folders: [],
+  words: [],
+  activeFolderId: 'a1',
+  theme: 'light',
+  streak: 0,
+  lastStudyDate: null,
+  sessionKnow: 0,
+  sessionUnknown: 0,
+  sessionTotal: 0,
+};
+
+let queue = [];
+let currentIdx = 0;
+let isFlipped = false;
+let isAnimating = false;
+let autoTimer = null;
+let autoActive = false;
+let focusFlipped = false;
+
+/* ─── LOAD / SAVE ────────────────────────────────────────── */
+function loadState() {
+  const saved = localStorage.getItem('deutsch_state');
+  if (saved) {
+    try { Object.assign(state, JSON.parse(saved)); } catch(e){}
+  } else {
+    state.folders = DEFAULT_FOLDERS;
+    state.words   = DEFAULT_WORDS;
+  }
+  // migration guard
+  if (!state.folders) state.folders = DEFAULT_FOLDERS;
+  if (!state.words)   state.words   = DEFAULT_WORDS;
+  if (!state.streak)  state.streak  = 0;
+}
+function saveState() {
+  localStorage.setItem('deutsch_state', JSON.stringify(state));
+}
+
+/* ─── THEME ──────────────────────────────────────────────── */
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const icon = document.getElementById('themeIcon');
+  if (state.theme === 'dark') {
+    icon.innerHTML = `<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>`;
+    icon.setAttribute('fill','currentColor');
+    icon.setAttribute('stroke','none');
+  } else {
+    icon.innerHTML = `<circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42"/>`;
+    icon.removeAttribute('fill');
+    icon.setAttribute('stroke','currentColor');
+  }
+}
+function toggleTheme() {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  applyTheme();
+  saveState();
+}
+
+/* ─── STREAK ─────────────────────────────────────────────── */
+function checkStreak() {
+  const today = new Date().toDateString();
+  if (state.lastStudyDate !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    if (state.lastStudyDate === yesterday) {
+      state.streak = (state.streak || 0) + 1;
+    } else if (state.lastStudyDate !== today) {
+      state.streak = 1;
+    }
+    state.lastStudyDate = today;
+    saveState();
+  }
+  document.getElementById('streakNum').textContent = state.streak;
+}
+
+/* ─── NAVIGATION ─────────────────────────────────────────── */
+function showPage(name, tabEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.bn-item').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll(`[data-page="${name}"]`).forEach(t => t.classList.add('active'));
+  if (name === 'folders') renderFolders();
+  if (name === 'add') renderAddPage();
+}
+
+/* ─── FOLDER RENDER ──────────────────────────────────────── */
+function renderFolders() {
+  const grid = document.getElementById('foldersGrid');
+  grid.innerHTML = '';
+  state.folders.forEach(f => {
+    const wordCount = state.words.filter(w => w.folder === f.id).length;
+    const isActive  = f.id === state.activeFolderId;
+    const lv        = f.level || 'custom';
+    const card = document.createElement('div');
+    card.className = `folder-card lv-${lv}${isActive ? ' active-folder' : ''}`;
+    card.innerHTML = `
+      <div class="folder-icon">${f.icon || '📁'}</div>
+      <div class="folder-name">${f.name}</div>
+      <div class="folder-count">${wordCount} слов</div>
+      <div class="folder-level" style="background:var(--surface2);color:var(--text2)">${lv !== 'custom' ? lv : ''}</div>`;
+    card.onclick = () => selectFolder(f.id);
+    grid.appendChild(card);
+  });
+}
+
+function selectFolder(id) {
+  state.activeFolderId = id;
+  saveState();
+  renderFolders();
+  buildQueue();
+  showPage('study');
+  toast('Папка выбрана — начинаем!');
+}
+
+/* ─── NEW FOLDER MODAL ───────────────────────────────────── */
+function openNewFolderModal() {
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('newFolderName').value = '';
+  setTimeout(() => document.getElementById('newFolderName').focus(), 50);
+}
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay'))
+    document.getElementById('modalOverlay').classList.remove('open');
+}
+function saveNewFolder() {
+  const name  = document.getElementById('newFolderName').value.trim();
+  const level = document.getElementById('newFolderLevel').value;
+  if (!name) return;
+  const id = 'f_' + Date.now();
+  const icons = { A00:'🌱', A0:'📘', A1:'✏️', A2:'📖', B1:'💡', B2:'🎓', custom:'📁' };
+  state.folders.push({ id, name, level, icon: icons[level] || '📁' });
+  saveState();
+  closeModal();
+  renderFolders();
+  toast('Папка создана!');
+}
+
+/* ─── ADD PAGE ───────────────────────────────────────────── */
+function renderAddPage() {
+  ['inputFolder','inputFolderBulk'].forEach(selId => {
+    const sel = document.getElementById(selId);
+    sel.innerHTML = state.folders.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+    sel.value = state.activeFolderId;
+  });
+  renderRecentWords();
+}
+function setAddMode(mode) {
+  document.getElementById('singleMode').style.display = mode === 'single' ? 'flex' : 'none';
+  document.getElementById('bulkMode').style.display   = mode === 'bulk'   ? 'flex' : 'none';
+  document.getElementById('tabSingle').classList.toggle('active', mode === 'single');
+  document.getElementById('tabBulk').classList.toggle('active', mode === 'bulk');
+}
+function addSingleWord() {
+  const de  = document.getElementById('inputDe').value.trim();
+  const ru  = document.getElementById('inputRu').value.trim();
+  const art = document.getElementById('inputArticle').value;
+  const ex  = document.getElementById('inputEx').value.trim();
+  const fid = document.getElementById('inputFolder').value;
+  if (!de || !ru) { toast('Заполните немецкое слово и перевод'); return; }
+  state.words.push({ id:'w_'+Date.now(), de, ru, article:art, example:ex, folder:fid, score:0 });
+  saveState();
+  document.getElementById('inputDe').value = '';
+  document.getElementById('inputRu').value = '';
+  document.getElementById('inputArticle').value = '';
+  document.getElementById('inputEx').value = '';
+  document.getElementById('inputDe').focus();
+  renderRecentWords();
+  toast('Слово добавлено ✓');
+  buildQueue();
+}
+function addBulkWords() {
+  const lines = document.getElementById('inputBulk').value.split('\n').map(l => l.trim()).filter(Boolean);
+  const fid   = document.getElementById('inputFolderBulk').value;
+  let added = 0;
+  lines.forEach(line => {
+    const parts = line.split(/\s*[-–—]\s*/);
+    if (parts.length < 2) return;
+    let deRaw = parts[0].trim(), ru = parts.slice(1).join(' - ').trim();
+    let article = '';
+    const artMatch = deRaw.match(/^(der|die|das)\s+(.+)$/i);
+    if (artMatch) { article = artMatch[1]; deRaw = artMatch[2]; }
+    state.words.push({ id:'w_'+Date.now()+'_'+added, de:deRaw, ru, article, example:'', folder:fid, score:0 });
+    added++;
+  });
+  if (!added) { toast('Ничего не распознано'); return; }
+  saveState();
+  document.getElementById('inputBulk').value = '';
+  renderRecentWords();
+  buildQueue();
+  toast(`Добавлено ${added} слов ✓`);
+}
+function renderRecentWords() {
+  const cont = document.getElementById('recentWords');
+  const recent = [...state.words].reverse().slice(0, 8);
+  cont.innerHTML = recent.map(w => `
+    <div class="recent-word">
+      <div>
+        <div class="rw-german">${w.article ? w.article + ' ' : ''}${w.de}</div>
+        <div class="rw-russian">${w.ru}</div>
+      </div>
+      <button class="rw-del" onclick="deleteWord('${w.id}')">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>`).join('');
+}
+function deleteWord(id) {
+  state.words = state.words.filter(w => w.id !== id);
+  saveState();
+  renderRecentWords();
+  buildQueue();
+}
+
+/* ─── QUEUE / SRS ────────────────────────────────────────── */
+function buildQueue() {
+  const words = state.words.filter(w => w.folder === state.activeFolderId);
+  if (!words.length) {
+    showStudyState('empty');
+    return;
+  }
+  // Sort by score ascending (less known = first)
+  queue = [...words].sort((a, b) => (a.score||0) - (b.score||0));
+  // Shuffle slightly within same score bucket
+  for (let i = queue.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [queue[i], queue[j]] = [queue[j], queue[i]];
+  }
+  queue.sort((a,b) => (a.score||0) - (b.score||0));
+  currentIdx = 0;
+  state.sessionKnow = 0;
+  state.sessionUnknown = 0;
+  state.sessionTotal = words.length;
+  showStudyState('card');
+  renderCard();
+}
+
+function renderCard() {
+  if (currentIdx >= queue.length) {
+    showDone();
+    return;
+  }
+  const w = queue[currentIdx];
+  isFlipped = false;
+  document.getElementById('cardInner').classList.remove('flipped');
+  document.getElementById('cardArticle').textContent = w.article || '';
+  document.getElementById('cardWord').textContent     = w.de;
+  document.getElementById('cardTranslation').textContent = w.ru;
+  document.getElementById('cardExample').textContent = w.example || '';
+  document.getElementById('cardExample').style.display = w.example ? '' : 'none';
+
+  const total = queue.length;
+  const pct   = Math.round((currentIdx / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${currentIdx} / ${total}`;
+
+  const folder = state.folders.find(f => f.id === w.folder);
+  document.getElementById('folderName').textContent = folder ? folder.name : '';
+
+  // focus mode mirror
+  document.getElementById('focusArticle').textContent = w.article || '';
+  document.getElementById('focusWord').textContent    = w.de;
+  document.getElementById('focusTranslation').textContent = w.ru;
+  document.getElementById('focusInner').classList.remove('flipped');
+  focusFlipped = false;
+
+  document.getElementById('cardInner').classList.add('card-enter');
+  setTimeout(() => document.getElementById('cardInner').classList.remove('card-enter'), 400);
+}
+
+function showStudyState(state_) {
+  const arena  = document.getElementById('cardArena');
+  const actions= document.getElementById('actionRow');
+  const hint   = document.getElementById('shortcutHint');
+  const done   = document.getElementById('doneScreen');
+  const empty  = document.getElementById('emptyState');
+  arena.style.display  = state_ === 'card'  ? '' : 'none';
+  actions.style.display= state_ === 'card'  ? '' : 'none';
+  hint.style.display   = state_ === 'card'  ? '' : 'none';
+  done.style.display   = state_ === 'done'  ? 'flex' : 'none';
+  empty.style.display  = state_ === 'empty' ? 'flex' : 'none';
+}
+
+function showDone() {
+  document.getElementById('doneKnow').textContent    = state.sessionKnow;
+  document.getElementById('doneUnknown').textContent = state.sessionUnknown;
+  document.getElementById('doneTotal').textContent   = state.sessionTotal;
+  showStudyState('done');
+  checkStreak();
+}
+
+function restartSession() {
+  buildQueue();
+}
+
+/* ─── FLIP / ANSWER ──────────────────────────────────────── */
+function flipCard() {
+  if (isAnimating) return;
+  isFlipped = !isFlipped;
+  document.getElementById('cardInner').classList.toggle('flipped', isFlipped);
+  if (isFlipped) document.getElementById('tapHint').textContent = 'нажмите, чтобы вернуть';
+  else           document.getElementById('tapHint').textContent = 'нажмите, чтобы перевернуть';
+  vibrate(10);
+}
+
+function answer(know) {
+  if (isAnimating || currentIdx >= queue.length) return;
+  isAnimating = true;
+  const w = queue[currentIdx];
+  // SRS score update
+  const wordRef = state.words.find(x => x.id === w.id);
+  if (wordRef) {
+    wordRef.score = know
+      ? Math.min((wordRef.score||0) + 2, 20)
+      : Math.max((wordRef.score||0) - 1, 0);
+  }
+  if (know) state.sessionKnow++; else state.sessionUnknown++;
+  saveState();
+
+  const inner = document.getElementById('cardInner');
+  // reset flip first
+  inner.classList.remove('flipped');
+  requestAnimationFrame(() => {
+    inner.classList.add(know ? 'card-exit-right' : 'card-exit-left');
+  });
+
+  setTimeout(() => {
+    inner.classList.remove('card-exit-right','card-exit-left');
+    currentIdx++;
+    isAnimating = false;
+    renderCard();
+  }, 380);
+
+  vibrate(know ? 15 : 30);
+}
+
+/* ─── FOCUS MODE ─────────────────────────────────────────── */
+function toggleFocusMode() {
+  const ov = document.getElementById('focusOverlay');
+  ov.classList.toggle('open');
+  if (ov.classList.contains('open')) {
+    document.getElementById('focusInner').classList.remove('flipped');
+    focusFlipped = false;
+  }
+}
+function focusFlip() {
+  focusFlipped = !focusFlipped;
+  document.getElementById('focusInner').classList.toggle('flipped', focusFlipped);
+  vibrate(10);
+}
+function focusAnswer(know) {
+  answer(know);
+  setTimeout(() => {
+    document.getElementById('focusInner').classList.remove('flipped');
+    focusFlipped = false;
+  }, 50);
+}
+
+/* ─── AUTO MODE ──────────────────────────────────────────── */
+function toggleAuto() {
+  autoActive = !autoActive;
+  const bar = document.getElementById('autoBar');
+  const btn = document.getElementById('autoBtn');
+  bar.classList.toggle('show', autoActive);
+  if (autoActive) {
+    autoTimer = setInterval(() => {
+      if (!isFlipped) { flipCard(); }
+      else { answer(true); }
+    }, 2200);
+    btn.style.color = 'var(--accent)';
+  } else {
+    clearInterval(autoTimer);
+    btn.style.color = '';
+  }
+}
+
+/* ─── KEYBOARD ───────────────────────────────────────────── */
+document.addEventListener('keydown', e => {
+  const page = document.querySelector('.page.active')?.id;
+  if (page !== 'page-study' && !document.getElementById('focusOverlay').classList.contains('open')) return;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); answer(true); }
+  if (e.key === 'ArrowLeft')  { e.preventDefault(); answer(false); }
+  if (e.key === 'Escape') {
+    if (document.getElementById('focusOverlay').classList.contains('open')) toggleFocusMode();
+    else if (autoActive) toggleAuto();
+  }
+});
+
+/* ─── SWIPE ──────────────────────────────────────────────── */
+let touchStartX = 0, touchStartY = 0;
+const arena = document.getElementById('cardArena');
+arena.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+arena.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    if (!isFlipped) { flipCard(); return; }
+    answer(dx > 0);
+  }
+}, { passive: true });
+
+// swipe ghost tint on drag
+arena.addEventListener('touchmove', e => {
+  const dx = e.touches[0].clientX - touchStartX;
+  const inner = document.getElementById('cardInner');
+  if (!isFlipped) { inner.style.transform = `translateX(${dx * .12}px) rotate(${dx * .03}deg)`; return; }
+  inner.classList.toggle('going-right', dx > 40);
+  inner.classList.toggle('going-left',  dx < -40);
+  inner.style.transform = `translateX(${dx * .12}px) rotate(${dx * .03}deg)`;
+}, { passive: true });
+arena.addEventListener('touchend', () => {
+  document.getElementById('cardInner').style.transform = '';
+  setTimeout(() => {
+    document.getElementById('cardInner').classList.remove('going-right','going-left');
+  }, 400);
+}, { passive: true });
+
+/* ─── VIBRATION ──────────────────────────────────────────── */
+function vibrate(ms) {
+  if ('vibrate' in navigator) navigator.vibrate(ms);
+}
+
+/* ─── TOAST ──────────────────────────────────────────────── */
+function toast(msg, duration = 2000) {
+  const wrap = document.getElementById('toastWrap');
+  const el   = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 300);
+  }, duration);
+}
+
+/* ─── INIT ───────────────────────────────────────────────── */
+loadState();
+applyTheme();
+checkStreak();
+buildQueue();
+
+// pre-populate folder selects for add page
+setTimeout(renderAddPage, 0);
+
+// Elegant — show keyboard hint only on desktop
+if (window.matchMedia('(pointer: coarse)').matches) {
+  document.getElementById('shortcutHint').style.display = 'none';
+}
+</script>
+</body>
+</html>
